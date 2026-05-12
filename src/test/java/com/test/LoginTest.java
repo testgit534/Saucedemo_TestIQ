@@ -1,22 +1,25 @@
 package com.loreal.test;
 
-import com.loreal.pages.LoginPage;
 import base.BaseTest;
+import com.loreal.pages.LoginPage;
+import com.loreal.pages.ProductPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
 
     @Test
-    public void testLoginFunctionality() {
+    public void testLoginAndVerifyProductPage() {
         LoginPage loginPage = new LoginPage(driver);
+        ProductPage productPage = new ProductPage(driver);
 
-        // Attempt to login
+        // Perform login action
         loginPage.login("standard_user", "secret_sauce");
 
         // Verify Products page is displayed
-        String currentUrl = driver.getCurrentUrl();
-        String pageTitle = driver.getTitle();
-        Assert.assertTrue(currentUrl.contains("inventory") || pageTitle.contains("Products"), "Products page should be displayed");
+        Assert.assertTrue(productPage.isProductPageDisplayed(), "Products page should be displayed");
+
+        // Verify at least one inventory item is displayed
+        Assert.assertTrue(productPage.isInventoryItemDisplayed(), "At least one inventory item should be displayed");
     }
 }
